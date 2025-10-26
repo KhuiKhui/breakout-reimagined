@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://dcict6p4nuu3v"]
+
+[ext_resource type="Texture2D" uid="uid://dnyly33u4oxov" path="res://assets/upgrade_twoballs.png" id="1_dbgru"]
+
+[node name="Clone" type="Node2D"]
+
+[node name="Button" type="Button" parent="."]
+offset_left = -126.0
+offset_top = -127.0
+offset_right = 130.0
+offset_bottom = 129.0
+icon = ExtResource("1_dbgru")

@@ -1,0 +1,121 @@
+[gd_scene load_steps=18 format=3 uid="uid://yicge48108e0"]
+
+[ext_resource type="Script" uid="uid://co6ub37ujgp7h" path="res://scripts/camera_2d.gd" id="1_dinhu"]
+[ext_resource type="Script" uid="uid://jv5gempkmtvq" path="res://scripts/game.gd" id="1_ir15t"]
+[ext_resource type="PackedScene" uid="uid://d1vi64kkdkrcb" path="res://scenes/upgrade.tscn" id="1_trtic"]
+[ext_resource type="PackedScene" uid="uid://bisow55cbs48r" path="res://scenes/ball.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://cgqpg3bl07ghk" path="res://scenes/platform.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://bjx458r0mrghm" path="res://scenes/boundaries.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://scenes/killzone.tscn" id="5_iywne"]
+[ext_resource type="Script" uid="uid://b017d8q6by0ud" path="res://scripts/killzone_ball.gd" id="5_kvpfn"]
+[ext_resource type="Script" uid="uid://duy2jweewl0ud" path="res://scripts/killzone_block.gd" id="5_vtaks"]
+[ext_resource type="PackedScene" uid="uid://dt0ejy8qgroom" path="res://scenes/texture_rect.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://uy4cmrjiohbj" path="res://scenes/wave.tscn" id="7_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://cadq2lm808q0f" path="res://scenes/score_manager.tscn" id="8_gee14"]
+[ext_resource type="PackedScene" uid="uid://eo30kruldshw" path="res://scenes/hud.tscn" id="9_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://dsmvnbvjd4p1p" path="res://scenes/game_ui.tscn" id="11_kvpfn"]
+[ext_resource type="Script" uid="uid://ch12opikv0taq" path="res://scripts/score_manager.gd" id="13_kvuet"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_iywne"]
+distance = -322.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_p57ef"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_ir15t")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="Upgrade" parent="CanvasLayer" instance=ExtResource("1_trtic")]
+process_mode = 3
+z_index = 20
+position = Vector2(552, 302)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("1_dinhu")
+
+[node name="Ball" parent="." instance=ExtResource("2_yqjtg")]
+position = Vector2(-2, -82)
+speed = 300
+
+[node name="Platform" parent="." instance=ExtResource("3_lnu2h")]
+position = Vector2(0, 209)
+
+[node name="Boundaries" parent="." instance=ExtResource("4_lbhrr")]
+position = Vector2(-3, 23)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(8, -15)
+rotation = 4.712389
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/StaticBody2D2"]
+shape = SubResource("WorldBoundaryShape2D_iywne")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(1, -2)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/StaticBody2D3"]
+shape = SubResource("WorldBoundaryShape2D_iywne")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(21, 229)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/StaticBody2D4"]
+position = Vector2(-20, -231)
+rotation = -3.1415925
+shape = SubResource("WorldBoundaryShape2D_iywne")
+
+[node name="KillzoneBall" parent="." instance=ExtResource("5_iywne")]
+position = Vector2(-1, 292)
+script = ExtResource("5_kvpfn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillzoneBall"]
+position = Vector2(0, 7)
+shape = SubResource("WorldBoundaryShape2D_p57ef")
+
+[node name="KillzoneBlock" parent="." instance=ExtResource("5_iywne")]
+visible = false
+position = Vector2(7, 29)
+script = ExtResource("5_vtaks")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillzoneBlock"]
+position = Vector2(0, 7)
+shape = SubResource("WorldBoundaryShape2D_p57ef")
+
+[node name="Line2D" type="Line2D" parent="KillzoneBlock"]
+position = Vector2(4, 21)
+points = PackedVector2Array(-323, -27, 302, -27)
+closed = true
+width = 3.0
+default_color = Color(0.57254905, 0.09019608, 0.09803922, 1)
+
+[node name="TextureRect" parent="." instance=ExtResource("6_p57ef")]
+z_index = -10
+offset_left = -576.0
+offset_top = -318.0
+offset_right = 579.0
+offset_bottom = 325.0
+
+[node name="GameUI" parent="." instance=ExtResource("11_kvpfn")]
+position = Vector2(336, -377)
+
+[node name="Wave" parent="." instance=ExtResource("7_u5sy4")]
+position = Vector2(1, -348)
+
+[node name="HUD" parent="." instance=ExtResource("9_0tnpc")]
+position = Vector2(0, -2)
+
+[node name="ScoreManager" parent="." instance=ExtResource("8_gee14")]
+z_index = 2
+offset_left = -442.0
+offset_top = -228.00002
+offset_right = -421.0
+offset_bottom = -205.00002
+horizontal_alignment = 1
+script = ExtResource("13_kvuet")
+
+[connection signal="wave_block_effect" from="Wave" to="Ball" method="_on_wave_wave_block_effect"]
+[connection signal="wave_block_hit" from="Wave" to="Camera2D" method="_on_wave_wave_block_hit"]
+[connection signal="wave_block_score" from="Wave" to="ScoreManager" method="_on_wave_wave_block_score"]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://uy4cmrjiohbj"]
+
+[ext_resource type="Script" uid="uid://42ii6o1dj8sv" path="res://scripts/wave.gd" id="1_247ye"]
+
+[node name="Wave" type="Node2D"]
+script = ExtResource("1_247ye")

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dt0ejy8qgroom"]
+
+[ext_resource type="Texture2D" uid="uid://divohjlbmanb2" path="res://assets/background.png" id="1_3ir5p"]
+
+[node name="TextureRect" type="TextureRect"]
+anchors_preset = -1
+anchor_right = 0.035
+anchor_bottom = 0.062000003
+offset_right = -0.3199997
+offset_bottom = -0.1760025
+texture = ExtResource("1_3ir5p")

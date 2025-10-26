@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://eo30kruldshw"]
+
+[ext_resource type="Texture2D" uid="uid://dfwnv2fteelnk" path="res://assets/main_UI_side.png" id="1_ahhtf"]
+
+[node name="HUD" type="Node2D"]
+scale = Vector2(0.559, 0.559)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ahhtf")

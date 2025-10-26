@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://qegve0oqe2ca"]
+
+[ext_resource type="Script" uid="uid://bq12goj5bi0o7" path="res://scripts/block.gd" id="1_ft5wx"]
+[ext_resource type="Texture2D" uid="uid://dsjb654je5kba" path="res://assets/boss_1.png" id="1_pt2i2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gl6a6"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pt2i2"]
+size = Vector2(57.04039, 50.852135)
+
+[node name="Boss" type="Area2D"]
+script = ExtResource("1_ft5wx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gl6a6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_pt2i2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-1, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0.75, -11)
+shape = SubResource("RectangleShape2D_pt2i2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

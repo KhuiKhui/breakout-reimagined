@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://cadq2lm808q0f"]
+
+[node name="ScoreManager" type="Label"]
+scale = Vector2(1.5, 1.5)

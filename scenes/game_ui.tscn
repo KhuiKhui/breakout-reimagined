@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://dsmvnbvjd4p1p"]
+
+[ext_resource type="Script" uid="uid://bwwx0204vgmpf" path="res://scripts/game_ui.gd" id="1_yubou"]
+
+[node name="GameUI" type="Node2D"]
+position = Vector2(11, 6)
+scale = Vector2(5, 5)
+script = ExtResource("1_yubou")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 38.0
+offset_top = 13.0
+offset_right = 46.0
+offset_bottom = 21.0

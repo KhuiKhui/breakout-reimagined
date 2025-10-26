@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3 uid="uid://d1vi64kkdkrcb"]
+
+[ext_resource type="Script" uid="uid://bbmk1tnre45hc" path="res://scripts/upgrade.gd" id="1_b2g4b"]
+[ext_resource type="Texture2D" uid="uid://dy8uj10mlp40v" path="res://assets/upgrade_fastball.png" id="2_346kr"]
+[ext_resource type="Texture2D" uid="uid://dnyly33u4oxov" path="res://assets/upgrade_twoballs.png" id="3_00gwf"]
+[ext_resource type="Texture2D" uid="uid://d2qcsk3q5ymu2" path="res://assets/upgrade_basicgun.png" id="4_jnjjj"]
+
+[node name="Upgrade" type="Node2D"]
+script = ExtResource("1_b2g4b")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -939.0
+offset_top = -735.0
+offset_right = 976.0
+offset_bottom = 762.0
+color = Color(0.08482816, 4.2400185e-05, 0.12514275, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="BasicGun" type="Button" parent="."]
+offset_left = 177.0
+offset_top = -63.0
+offset_right = 433.0
+offset_bottom = 193.0
+scale = Vector2(0.5, 0.5)
+icon = ExtResource("4_jnjjj")
+metadata/_edit_use_anchors_ = true
+
+[node name="Clone" type="Button" parent="."]
+offset_left = -69.0
+offset_top = -63.0
+offset_right = 187.0
+offset_bottom = 193.0
+scale = Vector2(0.5, 0.5)
+icon = ExtResource("3_00gwf")
+metadata/_edit_use_anchors_ = true
+
+[node name="Fastball" type="Button" parent="."]
+offset_left = -312.0
+offset_top = -63.0
+offset_right = -56.0
+offset_bottom = 193.0
+scale = Vector2(0.5, 0.5)
+icon = ExtResource("2_346kr")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="BasicGun" to="." method="_on_basic_gun_pressed"]
+[connection signal="pressed" from="Clone" to="." method="_on_clone_pressed"]
+[connection signal="pressed" from="Fastball" to="." method="_on_fastball_pressed"]

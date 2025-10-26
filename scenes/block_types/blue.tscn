@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://duupq0qlttryq"]
+
+[ext_resource type="Script" uid="uid://b0ros0vyspbkx" path="res://scripts/blue.gd" id="1_03h5h"]
+[ext_resource type="Texture2D" uid="uid://70o0uqanbhcf" path="res://assets/enemy_2.0.png" id="1_tpi23"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gl6a6"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pt2i2"]
+size = Vector2(57.04039, 50.852135)
+
+[node name="Blue" type="Area2D"]
+script = ExtResource("1_03h5h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gl6a6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tpi23")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-1, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1, -9.5)
+shape = SubResource("RectangleShape2D_pt2i2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
