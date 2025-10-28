@@ -1,23 +1,54 @@
-[gd_scene load_steps=4 format=3 uid="uid://bisow55cbs48r"]
+[gd_scene load_steps=8 format=3 uid="uid://bisow55cbs48r"]
 
 [ext_resource type="Texture2D" uid="uid://ckawr0ictjipf" path="res://assets/ball_1.0.png" id="1_7s4qf"]
 [ext_resource type="Script" uid="uid://tklnrrm3t3jm" path="res://scripts/ball.gd" id="1_cxlvu"]
+[ext_resource type="PackedScene" uid="uid://bsg7lxbhgeqqb" path="res://scenes/hitbox.tscn" id="3_f7cbr"]
+[ext_resource type="Texture2D" uid="uid://bepghh4jh7w4q" path="res://assets/effect_particle_white.png" id="4_4dx81"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_cxlvu"]
-radius = 19.104973
+[sub_resource type="CircleShape2D" id="CircleShape2D_4dx81"]
+radius = 18.0
 
-[node name="CharacterBody2D" type="CharacterBody2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_f7cbr"]
+radius = 16.124516
+
+[sub_resource type="Curve" id="Curve_eew57"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Ball" type="CharacterBody2D"]
 script = ExtResource("1_cxlvu")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="BallSprite" type="Sprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_7s4qf")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_cxlvu")
 
 [node name="Timer" type="Timer" parent="."]
 process_mode = 3
 one_shot = true
 
+[node name="Hitbox" parent="." instance=ExtResource("3_f7cbr")]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_4dx81")
+
+[node name="Physics" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_f7cbr")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 15
+texture = ExtResource("4_4dx81")
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 150.0
+scale_amount_min = 0.5
+scale_amount_max = 1.25
+scale_amount_curve = SubResource("Curve_eew57")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

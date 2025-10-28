@@ -1,4 +1,4 @@
-extends Area2D
+extends Node2D
 class_name Block
 
 
@@ -12,11 +12,11 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Ball":
-		
+		pass
 		on_hit()
 		
 	if body.name == "Projectile":
-		print("FUCK")
+
 		on_hit()
 
 func on_hit():

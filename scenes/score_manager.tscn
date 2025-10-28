@@ -1,4 +1,8 @@
 [gd_scene format=3 uid="uid://cadq2lm808q0f"]
 
 [node name="ScoreManager" type="Label"]
+offset_left = -44.0
+offset_right = 15.333336
+offset_bottom = 23.0
 scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 4

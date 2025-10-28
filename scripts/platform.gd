@@ -1,4 +1,4 @@
-extends Area2D
+extends StaticBody2D
 
 @export var speed = 400
 var screen_size
@@ -8,11 +8,7 @@ var gun
 
 func _ready():
 	screen_size = get_viewport_rect().size
-	player_size = $CollisionShape2D.shape.get_rect().size
-	
-	# Warp mouse to center of screen
-	var center = screen_size / 2
-	get_viewport().warp_mouse(Vector2.ZERO)
+	player_size = $Hitbox/CollisionShape2D.shape.get_rect().size	
 
 func apply_effects():
 	var effects = upgrade.effect
@@ -22,6 +18,8 @@ func apply_effects():
 			gun.position = Vector2(0, -player_size.y/2)
 			add_child(gun)			
 
+@export var side_menu : Node
+
 func _process(delta):
 	
 	var mouse_x = get_viewport().get_mouse_position().x
@@ -29,7 +27,12 @@ func _process(delta):
 	var min_x = player_size.x / 2
 	var max_x = screen_size.x - player_size.x / 2
 	
-	position.x = clamp(mouse_x - screen_size.x/2, (-screen_size.x+player_size.x)/2 + 220, (screen_size.x-player_size.x)/2 - 220)
+	position.x = clamp(mouse_x - screen_size.x/2, (-screen_size.x+player_size.x)/2 + 330, (screen_size.x-player_size.x)/2 - 330)
 
-func _on_body_entered(body: Node2D) -> void:
-	print("Body entered: ", body.name)
+	
+	
+
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.name != self.name:
+		print(body.name, " collided with Platform's hitbox")

@@ -4,8 +4,8 @@ extends Label
 func _ready() -> void:
 	text = "0"
 
-@onready var upgrade = $"../Upgrade"
-var threshold = 500
+@onready var upgrade = $"../CanvasLayer/Upgrade"
+var threshold = 5000000
 var incre = 2000
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

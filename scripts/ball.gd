@@ -1,22 +1,22 @@
 extends CharacterBody2D
 
 @onready var upgrade = $"../CanvasLayer/Upgrade"
-@export var speed = 300
+@export var speed = 500
 var screen_size
 var player_size
+var initial_pos
 
-var dir_x = 0
-var dir_y = speed
-var last_dir = 1
+var audio = AudioStreamPlayer2D.new()
+
 
 func _ready():
 	screen_size = get_viewport_rect().size/2
-	player_size = $CollisionShape2D.shape.get_rect().size
-	#apply_effects()
+	player_size = $Hitbox/CollisionShape2D.shape.get_rect().size
+	initial_pos = position
+	add_child(audio)
 	
 func die():
 	visible = false
-	get_tree().paused = true
 	$Timer.start()
 
 
@@ -28,26 +28,40 @@ func apply_effects():
 
 	
 
-func _physics_process(delta: float) -> void:
-	if velocity.x == 0:
-		dir_x = last_dir * speed
-		last_dir = -last_dir
-		velocity = Vector2(dir_x, dir_y)
-		speed += 10
-	if velocity.y == 0:
-		dir_y = -dir_y
-		velocity = Vector2(dir_x, dir_y)
-		speed += 10
+var direction = Vector2(1, 1).normalized()
+func _physics_process(delta):
+
+	velocity = direction * speed
+	var collision = move_and_collide(velocity * delta)
+	
+	if collision:
+		direction = direction.bounce(collision.get_normal())
 		
-	move_and_slide()
+	
 
 
 func _on_timer_timeout() -> void:
-	#var mouse_x = get_viewport().get_mouse_position().x
-	#position.x = mouse_x
-	#position.y = 0
-	#velocity = Vector2(-dir_x, dir_y)
-	#visible = true
-	#speed = 300
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+	position = initial_pos
+	visible = true
+	speed = 500
+	#get_tree().reload_current_scene()
+	
+	
+func handle_sfx(body: Node2D):
+	if body == platform:
+		audio.stream = load("res://assets/ball_touch_platform.wav")
+	else:
+		audio.stream = load("res://assets/ball_touch_box.wav")
+		
+	audio.volume_db = -10.0
+	audio.play()
+
+@export var platform: Node
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.name != self.name:
+		print(body.name, " collided with Ball's hitbox")
+		handle_sfx(body)
+		$CPUParticles2D.emitting = true
+		
+		
+		
